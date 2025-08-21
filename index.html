@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 50px;
+      color: #fff;
+      text-shadow: 2px 2px 5px #ff4081;
+      animation: pop 1.5s ease infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: pink;
+      border-radius: 50%;
+      animation: floatUp 8s linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      top: 80px;
+      left: 28px;
+      width: 4px;
+      height: 50px;
+      background: #333;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 1.5em;
+      color: #fff;
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e73370;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday, My Friend! 🎂</h1>
+  <div class="message">Wishing you a day filled with love, laughter, and surprises 🎁✨</div>
+
+  <br>
+  <button onclick="showSurprise()">Click for a Surprise 🎁</button>
+
+  <audio id="song" src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav"></audio>
+
+  <script>
+    // Balloons
+    function createBalloon(color, left) {
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.style.background = color;
+      b.style.left = left + "px";
+      b.style.animationDuration = (6 + Math.random()*4) + "s";
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 8000);
+    }
+
+    setInterval(() => {
+      createBalloon("red", Math.random() * window.innerWidth);
+      createBalloon("blue", Math.random() * window.innerWidth);
+      createBalloon("yellow", Math.random() * window.innerWidth);
+    }, 1000);
+
+    // Surprise
+    function showSurprise() {
+      alert("🎉 Surprise! You are amazing, and I’m so lucky to know you. Enjoy your special day! 🎂🎁✨");
+      document.getElementById("song").play();
+    }
+  </script>
+
+</body>
+  </html>
+  
